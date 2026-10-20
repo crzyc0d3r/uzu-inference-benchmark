@@ -1,0 +1,1 @@
+# Offline demo and contract tests use only Python's standard library (Python 3.12+).

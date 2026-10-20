@@ -1,0 +1,3 @@
+-r requirements.txt
+# Native wheels for this release require macOS 26.0+ and Python 3.12+.
+uzu==0.6.11
