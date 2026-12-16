@@ -15,7 +15,7 @@ The native runner downloads and loads one documented local model, performs an ex
 
 From the project directory:
 
-```text
+```sh
 python -m pip install -r requirements.txt
 python -B -m unittest discover -s tests -v
 python -B benchmark.py demo
@@ -24,7 +24,7 @@ python -B benchmark.py demo --output results/analysis.json
 
 On a supported Mac, using a Python 3.12+ virtual environment:
 
-```text
+```sh
 python -m pip install -r requirements-macos.txt
 python -B benchmark.py run --runs 5 --warmups 1 --token-limit 128 --output results/native.json
 python -B benchmark.py run --prompt "Explain how a KV cache works." --runs 3 --warmups 1
@@ -79,24 +79,27 @@ The summary reports each median's available sample count and a token-weighted ag
 
 Uzu's current engine includes a Weaver draft module with configurable depth/candidate capacity, candidate-tree construction, and target verification machinery. Parallel proposals can expose more continuations to one target verification operation; the accepted prefix still depends on matching the target. A 16-position draft horizon is used here as an educational setting, not a universal property asserted for every Uzu model.
 
-`demo` computes `E[K] = sum(product(p[0:k]))` for up to 16 independent proposed positions and then verifies hand-written candidate paths against a known target sequence. For equal acceptance probability `p`, this becomes `p + p^2 + ... + p^16`. A rejected proposal stops that path's accepted prefix; the illustration then commits the next token from its oracle target. Independence and fixed acceptance probabilities are simplifying assumptions, not a model of measured Weaver behavior. It implements neither a trained draft model, exact stochastic speculative sampling, GPU kernels, nor real parallel tree attention.
+The `demo` command estimates the expected length $`K`$ of an accepted prefix.
+Assume independent proposals at $`h \le 16`$ positions, each with acceptance
+probability $`p_i`$. Reaching position $`k`$ requires every proposal through
+that position to match the target.
+
+```math
+\mathbb{E}[K] = \sum_{k=1}^{h}\prod_{i=1}^{k} p_i.
+```
+
+For $`h=16`$ and a common probability $`p`$, this is $`p+p^2+\cdots+p^{16}`$.
+The demo also compares hand-written candidate paths with a known target.
+After the first mismatch it stops accepting that path and commits the next
+target token. This illustration makes no performance claim about Weaver.
+It omits a trained draft model, exact stochastic speculative sampling,
+GPU kernels and parallel tree attention.
 
 The published Python `ChatConfig` inspected for version 0.6.11 exposes context length and sampling seed, with no documented Weaver depth or enable/disable toggle. The native runner therefore benchmarks that public binding as configured by Uzu. Its default model is not asserted to use Weaver. Any optional speculation metrics are reported if present; no causal speedup is inferred. Reproducing a specific Weaver result requires the appropriate engine revision, model/speculator weights, settings, hardware, and a controlled baseline outside this project's scope.
 
-```mermaid
-flowchart LR
-    CLI[benchmark.py] --> Mode{Command}
-    Mode -->|demo| A[Independent acceptance arithmetic]
-    A --> V[Oracle prefix verification]
-    V --> J[Clearly labeled analytical JSON]
-    Mode -->|run on supported Mac| U[Uzu Engine and local model]
-    U --> S[Reset session and stream reply]
-    S --> F[Final cumulative native stats]
-    F --> M[Metric records and summaries]
-    M --> H[Hardware result JSON]
-```
+![Uzu inference benchmark · Architecture and data flow](docs/architecture.svg)
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connections |
 | --- | --- |

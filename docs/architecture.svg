@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="663" height="900" viewBox="0 0 663 900" role="img" aria-labelledby="title description">
+  <title id="title">Uzu inference benchmark · Architecture and data flow</title>
+  <desc id="description">benchmark.py → Command. Command → Independent acceptance arithmetic (demo). Independent acceptance arithmetic → Oracle prefix verification. Oracle prefix verification → Clearly labeled analytical JSON. Command → Uzu Engine and local model (run on supported Mac). Uzu Engine and local model → Reset session and stream reply. Reset session and stream reply → Final cumulative native stats. Final cumulative native stats → Metric records and summaries. Metric records and summaries → Hardware result JSON.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-wave" class="glyph"><path d="M4 21v6m7-15v24m7-32v40m7-28v16m7-23v30m7-23v16m6-11v6" stroke-width="4"/></g>
+  </defs>
+  <rect x="1" y="1" width="661" height="898" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M307.5,68.29 C307.5,78.43 307.5,89.77 307.5,100.65" class="edge-bg"/><path d="M307.5,68.29 C307.5,78.43 307.5,89.77 307.5,100.65" class="edge"/><polygon class="arrow" points="311.11,100.31 307.5,110.61 303.9,100.31"/></g>
+    <g class="gray"><path d="M279.12,183.32 C256.56,209.82 224.7,247.24 199.39,276.97" class="edge-bg"/><path d="M279.12,183.32 C256.56,209.82 224.7,247.24 199.39,276.97" class="edge"/><polygon class="arrow" points="202.36,279.04 192.94,284.54 196.87,274.36"/></g>
+    <g class="gray"><path d="M154.49,364.28 C153.25,375.86 151.86,388.78 150.56,400.93" class="edge-bg"/><path d="M154.49,364.28 C153.25,375.86 151.86,388.78 150.56,400.93" class="edge"/><polygon class="arrow" points="154.18,400.96 149.5,410.81 147.01,400.19"/></g>
+    <g class="gray"><path d="M145.5,483.38 C145.5,494.64 145.5,507.49 145.5,519.8" class="edge-bg"/><path d="M145.5,483.38 C145.5,494.64 145.5,507.49 145.5,519.8" class="edge"/><polygon class="arrow" points="149.11,519.66 145.5,529.96 141.9,519.66"/></g>
+    <g class="gray"><path d="M336.64,183.32 C359.81,209.82 392.52,247.24 418.52,276.97" class="edge-bg"/><path d="M336.64,183.32 C359.81,209.82 392.52,247.24 418.52,276.97" class="edge"/><polygon class="arrow" points="421.1,274.45 425.17,284.58 415.67,279.2"/></g>
+    <g class="gray"><path d="M461.43,364.28 C461.68,374.52 461.96,385.8 462.23,396.68" class="edge-bg"/><path d="M461.43,364.28 C461.68,374.52 461.96,385.8 462.23,396.68" class="edge"/><polygon class="arrow" points="465.83,396.3 462.48,406.68 458.62,396.48"/></g>
+    <g class="gray"><path d="M463.5,487.29 C463.5,497.52 463.5,508.8 463.5,519.68" class="edge-bg"/><path d="M463.5,487.29 C463.5,497.52 463.5,508.8 463.5,519.68" class="edge"/><polygon class="arrow" points="467.11,519.39 463.5,529.69 459.9,519.39"/></g>
+    <g class="gray"><path d="M463.5,610.29 C463.5,620.53 463.5,631.81 463.5,642.68" class="edge-bg"/><path d="M463.5,610.29 C463.5,620.53 463.5,631.81 463.5,642.68" class="edge"/><polygon class="arrow" points="467.11,642.39 463.5,652.69 459.9,642.39"/></g>
+    <g class="gray"><path d="M463.5,733.34 C463.5,743.55 463.5,754.75 463.5,765.44" class="edge-bg"/><path d="M463.5,733.34 C463.5,743.55 463.5,754.75 463.5,765.44" class="edge"/><polygon class="arrow" points="467.11,765.34 463.5,775.64 459.9,765.34"/></g>
+    <g class="ink"><rect class="node" x="208" y="0" width="199" height="68" rx="14"/><circle class="well" cx="239" cy="34" r="20"/><use xlink:href="#i-scale" transform="translate(225.8,20.8) scale(.55)"/><text x="328.5" y="40" class="main">benchmark.py</text></g>
+    <g class="amber"><rect class="node" x="224" y="114.99" width="167" height="68" rx="14"/><circle class="well" cx="255" cy="148.99" r="20"/><use xlink:href="#i-split" transform="translate(241.8,135.79) scale(.55)"/><text x="328.5" y="154.99" class="main">Command</text></g>
+    <g class="green"><rect class="node" x="14" y="287.99" width="289" height="76" rx="14"/><circle class="well" cx="45" cy="325.99" r="20"/><use xlink:href="#i-check" transform="translate(31.8,312.79) scale(.55)"/><text x="179.5" y="320.49" class="main">Independent acceptance</text><text x="179.5" y="343.49" class="main">arithmetic</text></g>
+    <g class="violet"><rect class="node" x="1" y="415" width="289" height="68" rx="14"/><circle class="well" cx="32" cy="449" r="20"/><use xlink:href="#i-shield" transform="translate(18.8,435.8) scale(.55)"/><text x="166.5" y="455" class="main">Oracle prefix verification</text></g>
+    <g class="green"><rect class="node" x="0" y="534" width="291" height="76" rx="14"/><circle class="well" cx="31" cy="572" r="20"/><use xlink:href="#i-check" transform="translate(17.8,558.8) scale(.55)"/><text x="166.5" y="566.5" class="main">Clearly labeled analytical</text><text x="166.5" y="589.5" class="main">JSON</text></g>
+    <g class="violet"><rect class="node" x="332" y="287.99" width="257" height="76" rx="14"/><circle class="well" cx="363" cy="325.99" r="20"/><use xlink:href="#i-chip" transform="translate(349.8,312.79) scale(.55)"/><text x="481.5" y="320.49" class="main">Uzu Engine and local</text><text x="481.5" y="343.49" class="main">model</text></g>
+    <g class="green"><rect class="node" x="316.5" y="411" width="294" height="76" rx="14"/><circle class="well" cx="347.5" cy="449" r="20"/><use xlink:href="#i-wave" transform="translate(334.3,435.8) scale(.55)"/><text x="484.5" y="443.5" class="main">Reset session and stream</text><text x="484.5" y="466.5" class="main">reply</text></g>
+    <g class="green"><rect class="node" x="326" y="534" width="275" height="76" rx="14"/><circle class="well" cx="357" cy="572" r="20"/><use xlink:href="#i-check" transform="translate(343.8,558.8) scale(.55)"/><text x="484.5" y="566.5" class="main">Final cumulative native</text><text x="484.5" y="589.5" class="main">stats</text></g>
+    <g class="green"><rect class="node" x="343.5" y="657" width="240" height="76" rx="14"/><circle class="well" cx="374.5" cy="695" r="20"/><use xlink:href="#i-bars" transform="translate(361.3,681.8) scale(.55)"/><text x="484.5" y="689.5" class="main">Metric records and</text><text x="484.5" y="712.5" class="main">summaries</text></g>
+    <g class="green"><rect class="node" x="330" y="780" width="267" height="68" rx="14"/><circle class="well" cx="361" cy="814" r="20"/><use xlink:href="#i-check" transform="translate(347.8,800.8) scale(.55)"/><text x="484.5" y="820" class="main">Hardware result JSON</text></g>
+    <g class="gray"><rect class="pill" x="263.31" y="220.49" width="67" height="30" rx="10"/><text x="296.81" y="241.09" class="badge">demo</text></g>
+    <g class="gray"><rect class="pill" x="410.65" y="209.99" width="157" height="51" rx="10"/><text x="489.15" y="230.59" class="badge">run on supported</text><text x="489.15" y="251.59" class="badge">Mac</text></g>
+  </g>
+</svg>
